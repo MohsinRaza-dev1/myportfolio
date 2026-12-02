@@ -40,6 +40,7 @@ export async function GET() {
   }
 
   // Fallback: read from local file
+    // Fallback: read from local file
   try {
     const fs = await import("fs");
     const path = await import("path");
@@ -47,6 +48,15 @@ export async function GET() {
     const raw = fs.readFileSync(contentPath, "utf-8");
     return NextResponse.json(JSON.parse(raw), { headers: CACHE_HEADERS });
   } catch {
-    return NextResponse.json({ error: "Failed to read content" }, { status: 500 });
+    return NextResponse.json(
+      {
+        profile: {
+          profileImage: "/default-avatar.png",
+          name: "Default Name",
+        },
+      },
+      { headers: CACHE_HEADERS }
+    );
   }
 }
+
