@@ -40,7 +40,6 @@ export async function GET() {
   }
 
   // Fallback: read from local file
-    // Fallback: read from local file
   try {
     const fs = await import("fs");
     const path = await import("path");
@@ -51,12 +50,23 @@ export async function GET() {
     return NextResponse.json(
       {
         profile: {
-          profileImage: "/default-avatar.png",
+          profileImage: "",
           name: "Default Name",
+          title: "",
+          bio: "",
+          email: "",
+          location: "",
         },
+        projects: [],
+        skills: [],
+        experience: [],
+        education: [],
+        services: [],
+        testimonials: [],
+        socials: [],
+        links: [],
       },
       { headers: CACHE_HEADERS }
     );
   }
 }
-
